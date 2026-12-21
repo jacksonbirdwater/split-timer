@@ -4,6 +4,8 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // Relative asset URLs so the build works from any sub-path.
+  base: "./",
   // cubing.js spawns its own module workers; pre-bundling breaks their URLs.
   optimizeDeps: { exclude: ["cubing"] },
   worker: { format: "es" },
